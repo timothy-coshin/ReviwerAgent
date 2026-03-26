@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Reviewer - Paper Review Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .file-upload {
+            border: 2px dashed #e1e8ed;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+        
+        .file-upload.dragover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .file-upload input[type="file"] {
+            display: none;
+        }
+        
+        .file-upload-icon {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .file-upload-text {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .file-selected {
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-container {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e1e8ed;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .progress-text {
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .result-container {
+            display: none;
+        }
+        
+        .review-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+        
+        .error {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .info-box p {
+            color: #333;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .radio-option {
+            flex: 1;
+        }
+        
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+        
+        .radio-option label {
+            display: block;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .radio-option input[type="radio"]:checked + label {
+            border-color: #667eea;
+            background: #f0f4ff;
+            color: #667eea;
+        }
+        
+        .radio-option label:hover {
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Academic Reviewer</h1>
+            <p>Multi-perspective paper review with defensibility analysis</p>
+        </div>
+        
+        <div class="card">
+            <div class="info-box">
+                <p><strong>What this tool does:</strong> Provides rigorous academic paper review through multiple expert perspectives (Conservative Methodologist, Domain Expert, Practical Generalist). Identifies weaknesses, assesses claim defensibility, checks statistical rigor, and suggests improvements.</p>
+            </div>
+            
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label>LLM Provider</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="anthropic" name="provider" value="anthropic" checked>
+                            <label for="anthropic">
+                                <div style="font-weight: 600;">Anthropic Claude</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">Recommended</div>
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="openai" name="provider" value="openai">
+                            <label for="openai">
+                                <div style="font-weight: 600;">OpenAI GPT-4</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 4px;">Alternative</div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" name="api_key" placeholder="sk-..." required>
+                    <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                        Your API key is never stored. Get one from 
+                        <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a> or 
+                        <a href="https://platform.openai.com/" target="_blank">platform.openai.com</a>
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Upload Paper (PDF)</label>
+                    <div class="file-upload" id="fileUpload">
+                        <div class="file-upload-icon">📄</div>
+                        <div class="file-upload-text">
+                            Click to upload or drag and drop<br>
+                            <small>PDF files only, max 16MB</small>
+                        </div>
+                        <div class="file-selected" id="fileName"></div>
+                        <input type="file" id="fileInput" name="file" accept=".pdf" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="depth">Review Depth</label>
+                    <select id="depth" name="depth">
+                        <option value="quick">Quick (5-10 min) - Single perspective</option>
+                        <option value="thorough" selected>Thorough (15-20 min) - Three perspectives</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="venue">Target Venue</label>
+                    <input type="text" id="venue" name="venue" value="NeurIPS" placeholder="e.g., NeurIPS, ICML, ACL">
+                    <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                        Used to calibrate acceptance standards
+                    </small>
+                </div>
+                
+                <button type="submit" class="btn" id="submitBtn">
+                    Start Review
+                </button>
+                
+                <div class="error" id="errorMsg"></div>
+                
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">Starting review...</div>
+                </div>
+            </form>
+        </div>
+        
+        <div class="card result-container" id="resultContainer">
+            <h2 style="margin-bottom: 20px; color: #333;">Review Results</h2>
+            <div class="review-content" id="reviewContent"></div>
+            <button class="btn" id="downloadBtn">Download Review (Markdown)</button>
+            <button class="btn btn-secondary" id="newReviewBtn">Review Another Paper</button>
+        </div>
+    </div>
+    
+    <script>
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const reviewForm = document.getElementById('reviewForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const resultContainer = document.getElementById('resultContainer');
+        const reviewContent = document.getElementById('reviewContent');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const newReviewBtn = document.getElementById('newReviewBtn');
+        
+        let currentReviewId = null;
+        
+        // File upload interactions
+        fileUpload.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileName.textContent = `✓ ${e.target.files[0].name}`;
+            }
+        });
+        
+        // Drag and drop
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+        
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+        
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                fileName.textContent = `✓ ${e.dataTransfer.files[0].name}`;
+            }
+        });
+        
+        // Form submission
+        reviewForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Hide error and result
+            errorMsg.style.display = 'none';
+            resultContainer.style.display = 'none';
+            
+            // Show progress
+            progressContainer.style.display = 'block';
+            submitBtn.disabled = true;
+            progressFill.style.width = '0%';
+            
+            // Prepare form data
+            const formData = new FormData(reviewForm);
+            
+            try {
+                // Submit review request
+                const response = await fetch('/api/review', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to start review');
+                }
+                
+                currentReviewId = data.review_id;
+                
+                // Poll for status
+                pollStatus();
+                
+            } catch (error) {
+                showError(error.message);
+                submitBtn.disabled = false;
+                progressContainer.style.display = 'none';
+            }
+        });
+        
+        // Poll status
+        async function pollStatus() {
+            try {
+                const response = await fetch(`/api/status/${currentReviewId}`);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to get status');
+                }
+                
+                // Update progress
+                progressFill.style.width = `${data.progress}%`;
+                progressText.textContent = data.message;
+                
+                if (data.status === 'completed') {
+                    // Show results
+                    showResults(data.review_text);
+                } else if (data.status === 'error') {
+                    throw new Error(data.message);
+                } else {
+                    // Continue polling
+                    setTimeout(pollStatus, 2000);
+                }
+                
+            } catch (error) {
+                showError(error.message);
+                submitBtn.disabled = false;
+                progressContainer.style.display = 'none';
+            }
+        }
+        
+        // Show results
+        function showResults(reviewText) {
+            progressContainer.style.display = 'none';
+            resultContainer.style.display = 'block';
+            reviewContent.textContent = reviewText;
+            
+            // Scroll to results
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Show error
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+        }
+        
+        // Download button
+        downloadBtn.addEventListener('click', () => {
+            window.location.href = `/api/download/${currentReviewId}`;
+        });
+        
+        // New review button
+        newReviewBtn.addEventListener('click', () => {
+            reviewForm.reset();
+            fileName.textContent = '';
+            resultContainer.style.display = 'none';
+            submitBtn.disabled = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
