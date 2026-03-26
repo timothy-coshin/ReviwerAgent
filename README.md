@@ -339,10 +339,10 @@ pip install --upgrade pymupdf pymupdf4llm
 - Thorough review: ~$0.50-1.00
 - Model: claude-sonnet-4
 
-### OpenAI GPT-4
+### OpenAI
 - Quick review: ~$0.20-0.50
 - Thorough review: ~$0.80-1.50
-- Model: gpt-4o
+- Model: gpt-4o-mini
 
 *Costs vary based on paper length and review depth*
 
@@ -361,23 +361,6 @@ Improvements welcome! Priority areas:
 - Better PDF parsing
 - More reviewer personas
 - Field-specific calibrations
-
-## License
-
-MIT License
-
-## Citation
-
-If this tool helps your research:
-
-```bibtex
-@software{academic_reviewer_2024,
-  title={Academic Reviewer Agent: Multi-perspective Paper Analysis},
-  author={},
-  year={2024},
-  note={Supports Anthropic Claude and OpenAI GPT-4}
-}
-```
 
 ## Support
 
